@@ -16,3 +16,5 @@ input{padding:10px 14px;border:1px solid var(--bd);border-radius:10px;background
 .dl:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
 #empty{text-align:center;color:var(--muted)}
 @media(hover:none){.dl{opacity:1}}
+.card{padding:0}
+.card .open{display:block;padding:20px 16px 16px;color:inherit;text-decoration:none}

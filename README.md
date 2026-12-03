@@ -1,20 +1,23 @@
 # Logo Hub
 
-Trang xem logo các app cá nhân. Bấm vào logo → mở repo GitHub của app; bấm nút ⬇ → tải logo.
+React + Vite. Xem logo các app cá nhân: bấm logo → mở repo GitHub, bấm ⬇ → tải logo.
+
+## Chạy
+```
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # ra thư mục dist/
+```
 
 ## Thêm app mới
-1. Bỏ file logo (svg/png) vào `logos/`.
-2. Thêm một mục vào `apps.json`:
+1. Bỏ file logo vào `public/logos/`.
+2. Thêm mục vào `src/apps.json`:
    ```json
-   { "name": "Tên app", "description": "Mô tả ngắn", "repo": "https://github.com/user/repo", "logo": "logos/ten-app.svg" }
+   { "name": "Tên app", "description": "Mô tả", "repo": "https://github.com/user/repo", "logo": "logos/ten-app.svg" }
    ```
-3. Commit & push.
 
-## Chạy local
-```
-python3 -m http.server 8000
-```
-Mở http://localhost:8000
-
-## Deploy
-GitHub repo → Settings → Pages → Branch `main` / root.
+## Cấu trúc
+- `src/App.jsx` – trang chính + tìm kiếm
+- `src/LogoCard.jsx` – thẻ logo
+- `src/apps.json` – dữ liệu
+- `public/logos/` – file logo
