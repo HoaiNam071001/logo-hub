@@ -21,7 +21,7 @@ def fig(src, cap, dark=False):
 
 
 def app_section(key, name, orig, el, why, color):
-    o = fig('../' + orig, 'Bản gốc') if orig else '<figure class="lt none"><div>Chưa có logo</div><figcaption>Bản gốc</figcaption></figure>'
+    o = fig('../logos/old/' + orig.split('/')[-1], 'Bản gốc') if orig else '<figure class="lt none"><div>Chưa có logo</div><figcaption>Bản gốc</figcaption></figure>'
     row = o + ''.join(fig(f'svg/{key}-{v}-{th}.svg', f'{lbl} · {th}', th == 'dark')
                       for v, lbl in (('CM', 'Vừa'), ('CL', 'Lớn')) for th in ('light', 'dark'))
     small = ''.join(f'<span class="sz"><b>{lbl}</b>' + ''.join(f'<img src="svg/{key}-{v}-light.svg" width="{s}" height="{s}">' for s in SMALL) + '</span>'

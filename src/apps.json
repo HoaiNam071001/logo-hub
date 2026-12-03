@@ -5,24 +5,24 @@
     "repo": "https://github.com/HoaiNam071001/english-app",
     "logos": [
       {
-        "label": "Logo (light)",
+        "label": "Logo",
         "theme": "light",
-        "svg": "logos/english-app-light.svg"
+        "svg": "logos/english-app/logo.svg"
       },
       {
         "label": "Logo (dark)",
         "theme": "dark",
-        "svg": "logos/english-app-dark.svg"
+        "svg": "logos/english-app/logo-dark.svg"
       },
       {
         "label": "Logo nền trắng",
         "theme": "any",
-        "svg": "logos/english-app-square.svg"
+        "svg": "logos/english-app/square.svg"
       },
       {
-        "label": "Icon app (nền cam)",
+        "label": "Icon app (nền màu, maskable)",
         "theme": "any",
-        "svg": "logos/english-app-icon.svg"
+        "svg": "logos/english-app/full.svg"
       }
     ]
   },
@@ -34,7 +34,22 @@
       {
         "label": "Logo",
         "theme": "light",
-        "svg": "logos/wallio.svg"
+        "svg": "logos/wallio/logo.svg"
+      },
+      {
+        "label": "Logo (dark)",
+        "theme": "dark",
+        "svg": "logos/wallio/logo-dark.svg"
+      },
+      {
+        "label": "Logo nền trắng",
+        "theme": "any",
+        "svg": "logos/wallio/square.svg"
+      },
+      {
+        "label": "Icon app (nền màu, maskable)",
+        "theme": "any",
+        "svg": "logos/wallio/full.svg"
       }
     ]
   },
@@ -46,12 +61,22 @@
       {
         "label": "Logo",
         "theme": "light",
-        "svg": "logos/travel-planner.svg"
+        "svg": "logos/travel-planner/logo.svg"
       },
       {
-        "label": "Icon app (nền gradient)",
+        "label": "Logo (dark)",
+        "theme": "dark",
+        "svg": "logos/travel-planner/logo-dark.svg"
+      },
+      {
+        "label": "Icon app (bo góc)",
         "theme": "any",
-        "svg": "logos/travel-planner-icon.svg"
+        "svg": "logos/travel-planner/rounded.svg"
+      },
+      {
+        "label": "Icon app (nền màu, maskable)",
+        "theme": "any",
+        "svg": "logos/travel-planner/full.svg"
       }
     ]
   },
@@ -61,14 +86,24 @@
     "repo": "https://github.com/HoaiNam071001/ghosthand",
     "logos": [
       {
-        "label": "Logo nền trắng",
-        "theme": "any",
-        "svg": "logos/ghosthand.svg"
+        "label": "Logo",
+        "theme": "light",
+        "svg": "logos/ghosthand/logo.svg"
       },
       {
-        "label": "Icon macOS",
+        "label": "Logo (dark)",
+        "theme": "dark",
+        "svg": "logos/ghosthand/logo-dark.svg"
+      },
+      {
+        "label": "Logo nền trắng",
         "theme": "any",
-        "png": "logos/ghosthand-icon.png"
+        "svg": "logos/ghosthand/square.svg"
+      },
+      {
+        "label": "Icon app (macOS / Windows)",
+        "theme": "any",
+        "svg": "logos/ghosthand/macos.svg"
       }
     ]
   },
@@ -78,9 +113,19 @@
     "repo": "https://github.com/HoaiNam071001/Wisp",
     "logos": [
       {
-        "label": "Icon app",
+        "label": "Logo",
+        "theme": "light",
+        "svg": "logos/wisp/logo.svg"
+      },
+      {
+        "label": "Logo (dark)",
+        "theme": "dark",
+        "svg": "logos/wisp/logo-dark.svg"
+      },
+      {
+        "label": "Icon app (macOS / Windows)",
         "theme": "any",
-        "png": "logos/wisp-icon.png"
+        "svg": "logos/wisp/macos.svg"
       }
     ]
   },
@@ -92,12 +137,39 @@
       {
         "label": "Logo",
         "theme": "light",
-        "svg": "logos/viet-cal.svg"
+        "svg": "logos/viet-cal/logo.svg"
       },
       {
-        "label": "Icon app (nền xanh lá)",
+        "label": "Logo (dark)",
+        "theme": "dark",
+        "svg": "logos/viet-cal/logo-dark.svg"
+      },
+      {
+        "label": "Icon app (nền màu, maskable)",
         "theme": "any",
-        "svg": "logos/viet-cal-icon.svg"
+        "svg": "logos/viet-cal/full.svg"
+      }
+    ]
+  },
+  {
+    "name": "DevDeck",
+    "description": "Dashboard token AI + trạng thái git",
+    "repo": "https://github.com/HoaiNam071001/dev-deck",
+    "logos": [
+      {
+        "label": "Logo",
+        "theme": "light",
+        "svg": "logos/dev-deck/logo.svg"
+      },
+      {
+        "label": "Logo (dark)",
+        "theme": "dark",
+        "svg": "logos/dev-deck/logo-dark.svg"
+      },
+      {
+        "label": "Icon app (macOS / Windows)",
+        "theme": "any",
+        "svg": "logos/dev-deck/macos.svg"
       }
     ]
   }

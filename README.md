@@ -1,5 +1,10 @@
 # Logo Hub
 
+Nơi lưu bản chuẩn logo các app cá nhân. Xem online: https://hoainam071001.github.io/logo-hub/
+
+Link trực tiếp tới file logo: `https://hoainam071001.github.io/logo-hub/logos/<app>/<kiểu>.svg`
+(vd `logos/wallio/logo.svg`). Dùng cho README / profile / bài viết; **app thì giữ bản copy trong repo của nó** (xem mục Đồng bộ).
+
 React + Vite. Xem logo các app cá nhân: bấm app → modal tất cả logo, tải SVG/PNG, có link repo GitHub.
 
 ## Chạy
@@ -30,3 +35,9 @@ npm run build    # ra thư mục dist/
 - `src/download.js` – tải SVG, xuất PNG
 - `src/apps.json` – dữ liệu
 - `public/logos/` – file logo
+
+## Thiết kế & đồng bộ logo vào các app
+- `scripts/gen-concepts.py` – định nghĩa logo: mark gốc + biểu tượng giữa + huy hiệu (màu, biểu tượng từng app).
+- `scripts/export-final.py` – xuất bộ cuối vào `public/logos/<app>/`.
+  `--apply` ghi đè đúng các file logo / favicon / PWA / .ico / .icns trong repo từng app (thư mục cùng cấp `../`, danh sách ở `TARGETS`). Cần `npm install` (sharp) để xuất PNG.
+- `scripts/gen-review.py` – trang review `public/review/`.
