@@ -17,6 +17,7 @@ export default function App() {
     <>
       <header>
         <h1>Logo Hub</h1>
+        <a className="review-link" href="review/index.html">Review logo mới →</a>
         <div className="tools">
           <div className="seg" role="group" aria-label="Chọn bản logo">
             {MODES.map(m => (

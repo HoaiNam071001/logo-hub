@@ -57,3 +57,4 @@ button.card{cursor:pointer;font:inherit;width:100%}
 .m-size button{padding:6px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer;font:inherit;font-size:.8rem}
 .m-size button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .m-size input{width:80px;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;min-width:0}
+.review-link{color:var(--ac);text-decoration:none;font-size:.9rem;margin-right:auto}
