@@ -1,7 +1,7 @@
 const fileName = p => p.split('/').pop()
 
 // Trả về các bản logo cần hiển thị theo công tắc chung
-function variants({ logo, logoDark }, mode) {
+export function variants({ logo, logoDark }, mode) {
   const light = { key: 'light', src: logo, bg: 'light' }
   if (!logoDark) return [light] // app chỉ có 1 bản
   const dark = { key: 'dark', src: logoDark, bg: 'dark' }
@@ -10,18 +10,18 @@ function variants({ logo, logoDark }, mode) {
   return [light, dark]
 }
 
-export default function LogoCard({ app, mode }) {
+export default function LogoCard({ app, mode, onPreview }) {
   const list = variants(app, mode)
   return (
     <div className="card">
+      <button className="previews" onClick={() => onPreview(app)} title="Xem logo lớn" aria-label={`Xem logo ${app.name} lớn`}>
+        {list.map(v => (
+          <div key={v.key} className={`preview ${v.bg}`}>
+            <img src={v.src} alt={`${app.name} ${v.key}`} />
+          </div>
+        ))}
+      </button>
       <a className="open" href={app.repo} target="_blank" rel="noopener noreferrer">
-        <div className="previews">
-          {list.map(v => (
-            <div key={v.key} className={`preview ${v.bg}`}>
-              <img src={v.src} alt={`${app.name} ${v.key}`} />
-            </div>
-          ))}
-        </div>
         <h2>{app.name}</h2>
         <p>{app.description}</p>
       </a>
