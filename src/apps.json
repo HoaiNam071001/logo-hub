@@ -1,8 +1,8 @@
 [
   {
-    "name": "Example App",
-    "description": "Thay bằng app của bạn",
-    "repo": "https://github.com/HoaiNam0710/example-app",
-    "logo": "logos/example-app.svg"
+    "name": "English App",
+    "description": "Ứng dụng học tiếng Anh",
+    "repo": "https://github.com/HoaiNam071001/english-app",
+    "logo": "logos/english-app.svg"
   }
 ]
