@@ -1,5 +1,8 @@
-:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--fg:#111827;--muted:#6b7280;--bd:#e5e7eb;--ac:#6366f1}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b22;--fg:#f3f4f6;--muted:#9ca3af;--bd:#262a33}}
+:root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--fg:#111827;--muted:#6b7280;--bd:#e5e7eb;--ac:#6366f1}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1115;--card:#181b22;--fg:#f3f4f6;--muted:#9ca3af;--bd:#262a33}
+.tools{display:flex;gap:8px;align-items:center}
+.theme{width:40px;height:40px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer;font-size:1.1rem}
+.theme:hover{border-color:var(--ac)}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
 header{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:24px max(16px,5vw)}

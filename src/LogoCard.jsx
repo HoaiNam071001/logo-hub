@@ -5,15 +5,13 @@ function Download({ href, label, children }) {
 }
 
 // logo = bản cho nền sáng, logoDark (tuỳ chọn) = bản cho nền tối
-export default function LogoCard({ app }) {
+export default function LogoCard({ app, theme }) {
   const { logo, logoDark } = app
+  const shown = theme === 'dark' && logoDark ? logoDark : logo
   return (
     <div className="card">
       <a className="open" href={app.repo} target="_blank" rel="noopener noreferrer">
-        <picture>
-          {logoDark && <source srcSet={logoDark} media="(prefers-color-scheme: dark)" />}
-          <img src={logo} alt={app.name} loading="lazy" />
-        </picture>
+        <img src={shown} alt={app.name} />
         <h2>{app.name}</h2>
         <p>{app.description}</p>
       </a>
