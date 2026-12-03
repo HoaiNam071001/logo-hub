@@ -1,23 +1,35 @@
 const fileName = p => p.split('/').pop()
 
-function Download({ href, label, children }) {
-  return <a className="dl" href={href} download={fileName(href)} title={label} aria-label={label}>{children}</a>
+// Trả về các bản logo cần hiển thị theo công tắc chung
+function variants({ logo, logoDark }, mode) {
+  const light = { key: 'light', src: logo, bg: 'light' }
+  if (!logoDark) return [light] // app chỉ có 1 bản
+  const dark = { key: 'dark', src: logoDark, bg: 'dark' }
+  if (mode === 'light') return [light]
+  if (mode === 'dark') return [dark]
+  return [light, dark]
 }
 
-// logo = bản cho nền sáng, logoDark (tuỳ chọn) = bản cho nền tối
-export default function LogoCard({ app, theme }) {
-  const { logo, logoDark } = app
-  const shown = theme === 'dark' && logoDark ? logoDark : logo
+export default function LogoCard({ app, mode }) {
+  const list = variants(app, mode)
   return (
     <div className="card">
       <a className="open" href={app.repo} target="_blank" rel="noopener noreferrer">
-        <img src={shown} alt={app.name} />
+        <div className="previews">
+          {list.map(v => (
+            <div key={v.key} className={`preview ${v.bg}`}>
+              <img src={v.src} alt={`${app.name} ${v.key}`} />
+            </div>
+          ))}
+        </div>
         <h2>{app.name}</h2>
         <p>{app.description}</p>
       </a>
       <div className="dls">
-        <Download href={logo} label={`Tải logo ${logoDark ? 'light' : ''} ${app.name}`}>{logoDark ? '☀' : '⬇'}</Download>
-        {logoDark && <Download href={logoDark} label={`Tải logo dark ${app.name}`}>☾</Download>}
+        {list.map(v => (
+          <a key={v.key} className="dl" href={v.src} download={fileName(v.src)}
+             title={`Tải logo ${v.key}`} aria-label={`Tải logo ${v.key} ${app.name}`}>⬇</a>
+        ))}
       </div>
     </div>
   )
