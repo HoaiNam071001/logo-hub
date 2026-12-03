@@ -3,6 +3,7 @@
     "name": "English App",
     "description": "Ứng dụng học tiếng Anh",
     "repo": "https://github.com/HoaiNam071001/english-app",
-    "logo": "logos/english-app.svg"
+    "logo": "logos/english-app.svg",
+    "logoDark": "logos/english-app-dark.svg"
   }
 ]

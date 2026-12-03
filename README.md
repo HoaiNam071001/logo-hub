@@ -11,9 +11,9 @@ npm run build    # ra thư mục dist/
 
 ## Thêm app mới
 1. Bỏ file logo vào `public/logos/`.
-2. Thêm mục vào `src/apps.json`:
+2. Thêm mục vào `src/apps.json` (`logoDark` là tuỳ chọn, bản cho nền tối):
    ```json
-   { "name": "Tên app", "description": "Mô tả", "repo": "https://github.com/user/repo", "logo": "logos/ten-app.svg" }
+   { "name": "Tên app", "description": "Mô tả", "repo": "https://github.com/user/repo", "logo": "logos/ten-app.svg", "logoDark": "logos/ten-app-dark.svg" }
    ```
 
 ## Cấu trúc
