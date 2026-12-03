@@ -1,6 +1,7 @@
 """Sinh logo đề xuất: giữ nguyên mark gốc (vòng tròn + 2 nửa tia sét), thêm yếu tố phụ theo app.
-A = huy hiệu góc phải dưới (giữ <> ở giữa), B = thay <> ở giữa bằng biểu tượng app.
-Chạy: python3 scripts/gen-concepts.py  → public/review/svg/<app>-<A|B>-<light|dark>.svg
+A = huy hiệu góc phải dưới (giữ <> ở giữa), B = thay <> ở giữa bằng biểu tượng app,
+CM / CL = kết hợp: biểu tượng ở giữa + huy hiệu to (vừa / lớn), mark thu nhỏ về góc trên trái.
+Chạy: python3 scripts/gen-concepts.py  → public/review/svg/<app>-<A|B|CM|CL>-<light|dark>.svg
 """
 import os
 
@@ -43,31 +44,55 @@ GLYPHS = {
     'wisp': f'<circle cx="0" cy="0" r="11.5" stroke="{{P}}" stroke-width="3.2" fill="none"/>'
             f'<ellipse cx="0" cy="0" rx="5" ry="11.5" stroke="{{S}}" stroke-width="2.6" fill="none"/>'
             f'<path d="M-11.5 0 H11.5" stroke="{{S}}" stroke-width="2.6" {S}/>',
+    # Tờ lịch + trăng khuyết: lịch Dương / Âm
+    'viet-cal': f'<rect x="-11.5" y="-8" width="23" height="20" rx="3.5" stroke="{{P}}" stroke-width="3" fill="none"/>'
+                f'<path d="M-5.5 -12 V-5 M5.5 -12 V-5" stroke="{{P}}" stroke-width="3" {S}/>'
+                f'<path d="M2.6 -0.2 A5.4 5.4 0 1 0 6 8.2 A4.2 4.2 0 0 1 2.6 -0.2 Z" fill="{{S}}"/>',
     # Cột biểu đồ: dashboard số liệu cho dev
     'dev-deck': f'<rect x="-11.5" y="1" width="6" height="11" rx="2" fill="{{P}}"/>'
                 f'<rect x="-3" y="-11" width="6" height="23" rx="2" fill="{{S}}"/>'
                 f'<rect x="5.5" y="-4" width="6" height="16" rx="2" fill="{{P}}"/>',
 }
 
-# Màu huy hiệu (bản A): (nền huy hiệu, màu icon trong huy hiệu)
+# Màu huy hiệu: (nền, màu icon). 7 app phải khác màu rõ để nhìn nhỏ vẫn phân biệt.
 BADGE = {
-    'english-app': ('#EA580C', 'white'),      # cam: lấy từ icon app hiện tại
-    'wallio': ('#10B981', 'white'),           # xanh lục: tiền
+    'english-app': ('#D97706', 'white'),      # cam hổ phách: từ gradient icon app hiện tại
+    'wallio': ('#EAB308', '#422006'),         # vàng: đồng tiền
     'travel-planner': ('url(#tp)', 'white'),  # gradient indigo→fuchsia của brand
-    'ghosthand': ('#334155', 'white'),        # xám đá: công cụ chạy nền
-    'wisp': ('#FF6B3D', 'white'),             # giữ màu huy hiệu cũ của Wisp
-    'dev-deck': ('#30CF43', '#0C1A0E'),       # --accent / --on-accent của DevDeck
+    'ghosthand': ('#0D9488', 'white'),        # xanh mòng két
+    'wisp': ('#E11D48', 'white'),             # đỏ hồng (đổi từ cam để khỏi trùng English App)
+    'viet-cal': ('url(#vc)', 'white'),        # gradient xanh lá của icon Lịch Việt
+    'dev-deck': ('#1C1E21', '#30CF43'),       # nền tối + accent xanh lá của DevDeck
 }
 DEFS = {'travel-planner': '<defs><linearGradient id="tp" x1="0" y1="0" x2="1" y2="1">'
         '<stop offset="0" stop-color="#6366F1"/><stop offset=".5" stop-color="#8B5CF6"/>'
-        '<stop offset="1" stop-color="#D946EF"/></linearGradient></defs>'}
+        '<stop offset="1" stop-color="#D946EF"/></linearGradient></defs>',
+        'viet-cal': '<defs><linearGradient id="vc" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#48E596"/><stop offset=".52" stop-color="#19BE70"/>'
+        '<stop offset="1" stop-color="#087A46"/></linearGradient></defs>'}
 
 
 def glyph(app, P, Sc, tx, ty, k=1.0):
     return f'<g transform="translate({tx} {ty}) scale({k})">' + GLYPHS[app].replace('{P}', P).replace('{S}', Sc) + '</g>'
 
 
+# Biến thể kết hợp: (tỉ lệ mark, bán kính huy hiệu, tâm huy hiệu)
+COMBO = {'CM': (0.88, 31, 125), 'CL': (0.82, 37, 119)}
+
+
+def badge(app, r, c):
+    bg, ink = BADGE[app]
+    return (f'<circle cx="{c}" cy="{c}" r="{r}" fill="{bg}" stroke="white" stroke-width="4"/>'
+            + glyph(app, ink, ink, c, c, 0.95 * r / 23))
+
+
 def logo(app, variant, theme):
+    if variant in COMBO:
+        k, r, c = COMBO[variant]
+        mark = logo(app, 'B', theme).split('\n')[1:-2]   # bỏ thẻ <svg> mở / đóng
+        return ('<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">\n'
+                + DEFS.get(app, '') + f'\n<g transform="scale({k})">\n' + '\n'.join(m for m in mark if not m.startswith('<defs'))
+                + '\n</g>\n' + badge(app, r, c) + '\n</svg>\n')
     t = THEMES[theme]
     cy = 80.5 if theme == 'light' else 79.5   # tâm lỗ giữa lệch 1px giữa 2 bản gốc
     out = [DEFS.get(app, ''),
@@ -78,9 +103,7 @@ def logo(app, variant, theme):
     if variant == 'A':
         out += [f'<path d="{d}" fill="{t["chevL"]}"/>' for d in CHEV_L]
         out += [f'<path d="{d}" fill="{t["chevR"]}"/>' for d in CHEV_R]
-        bg, ink = BADGE[app]
-        out.append(f'<circle cx="133" cy="133" r="23" fill="{bg}" stroke="white" stroke-width="4"/>')
-        out.append(glyph(app, ink, ink, 133, 133, 0.95))
+        out.append(badge(app, 23, 133))
     else:
         out.append(glyph(app, t['P'], t['S'], 79.5, cy, 1.3))
     return ('<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">\n'
@@ -90,7 +113,7 @@ def logo(app, variant, theme):
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for app in GLYPHS:
-        for v in 'AB':
+        for v in ['A', 'B', 'CM', 'CL']:
             for th in THEMES:
                 with open(os.path.join(OUT, f'{app}-{v}-{th}.svg'), 'w') as f:
                     f.write(logo(app, v, th))

@@ -83,5 +83,22 @@
         "png": "logos/wisp-icon.png"
       }
     ]
+  },
+  {
+    "name": "Lịch Việt",
+    "description": "Lịch Dương & Lịch Âm Việt Nam (viet-cal)",
+    "repo": "https://github.com/HoaiNam071001/viet-cal",
+    "logos": [
+      {
+        "label": "Logo",
+        "theme": "light",
+        "svg": "logos/viet-cal.svg"
+      },
+      {
+        "label": "Icon app (nền xanh lá)",
+        "theme": "any",
+        "svg": "logos/viet-cal-icon.svg"
+      }
+    ]
   }
 ]

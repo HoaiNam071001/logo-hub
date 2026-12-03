@@ -1,119 +1,78 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Review: thiết kế lại logo</title>
+<title>Review: thiết kế lại logo (v2)</title>
 <style>
-:root{--fg:#111827;--mu:#6b7280;--bd:#e5e7eb;--ink:#3C36A8;--sky:#5AAEFF}
+:root{--fg:#111827;--mu:#6b7280;--bd:#e5e7eb;--ink:#3C36A8}
 *{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif;color:var(--fg);background:#f6f7f9}
 .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 64px}
-h1{margin:0 0 4px;font-size:1.7rem}h2{margin:0 0 14px;font-size:1.2rem}
+h1{margin:0 0 4px;font-size:1.7rem}h2{margin:0 0 14px;font-size:1.2rem}h3{margin:0 0 8px;font-size:1rem}
 .lead{color:var(--mu);margin:0 0 24px}
-.box{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:20px 22px;margin-bottom:20px}
-.box h3{margin:0 0 8px;font-size:1rem}.box ul{margin:0;padding-left:20px}
-.dirs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.rec{border-color:var(--ink);box-shadow:0 0 0 2px #3C36A822}
-.tag{display:inline-block;font-size:.75rem;background:var(--ink);color:#fff;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px}
-section{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:20px 22px;margin-bottom:20px}
+.box,section{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:20px 22px;margin-bottom:20px}
+.box ul{margin:0;padding-left:20px}
 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 figure{margin:0;border-radius:12px;border:1px solid var(--bd);padding:14px 10px 8px;text-align:center}
-figure.lt{background:#fff}figure.dk{background:#0f1115;border-color:#0f1115;color:#d1d5db}
+.lt{background:#fff}.dk{background:#0f1115;border-color:#0f1115;color:#d1d5db}
 figure img{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain}
 figure.none div{aspect-ratio:1;display:grid;place-items:center;color:var(--mu);border:2px dashed var(--bd);border-radius:50%;max-width:150px;margin:0 auto;font-size:.85rem}
-figcaption{font-size:.8rem;margin-top:6px;color:inherit;opacity:.8}
+figcaption{font-size:.8rem;margin-top:6px;opacity:.8}
 .meta{margin-top:14px;display:grid;gap:6px}.meta p{margin:0}
-.meta span{display:inline-block;min-width:150px;color:var(--mu);font-size:.85rem}
-.sm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sm em{color:var(--mu);font-size:.8rem;font-style:normal}
+.meta>p>span{display:inline-block;min-width:170px;color:var(--mu);font-size:.85rem}
+.sm{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.sz{display:inline-flex;align-items:center;gap:8px}.sz b{font-weight:500;font-size:.8rem;color:var(--mu)}
 code{font-size:.85em;background:#f3f4f6;padding:1px 5px;border-radius:4px}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;font-size:.9rem}
-@media(max-width:800px){.row{grid-template-columns:repeat(2,1fr)}.dirs{grid-template-columns:1fr}}
+.lineup{margin-top:14px}.dock{border-radius:12px;padding:12px 14px;margin-bottom:8px;border:1px solid var(--bd)}
+.strip-row{display:flex;align-items:center;gap:14px;margin:6px 0}.strip-row em{width:42px;font-size:.75rem;font-style:normal;opacity:.6}
+.names{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mu)}
+.anat{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.anat img{width:200px}
+@media(max-width:800px){.row{grid-template-columns:repeat(2,1fr)}.anat{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
-<h1>Thiết kế lại logo: bản review</h1>
-<p class="lead">6 app · giữ phong cách bản gốc, thêm một yếu tố phụ theo loại app · bản nháp để chọn hướng, chưa áp dụng vào app nào.</p>
+<h1>Thiết kế lại logo: bản review v2</h1>
+<p class="lead">7 app · kết hợp A + B, huy hiệu to hơn để phân biệt ở cỡ nhỏ · thêm Lịch Việt · bản nháp, chưa áp dụng vào app nào.</p>
 
-<div class="box">
-<h3>Giữ nguyên từ bản gốc</h3>
-<ul>
-<li>Vòng tròn viền <code>#5AAEFF</code>, hai nửa tia sét (trên <code>#3C36A8</code>, dưới <code>#5AAEFF</code>) và lỗ tròn ở giữa: dùng lại đúng path của <code>logo.svg</code>, không vẽ lại.</li>
-<li>Bản dark theo đúng <code>logo-dark.svg</code>: nền <code>#5AAEFF</code>, viền <code>#3C36A8</code>, nửa dưới trắng.</li>
-<li>Yếu tố phụ vẽ cùng kiểu với <code>&lt;&gt;</code>: nét tròn đầu, dày, hai tông <code>#3C36A8</code> / <code>#5AAEFF</code>.</li>
-</ul>
-</div>
+<div class="box anat"><img src="svg/viet-cal-CL-light.svg" alt="">
+<div><h3>Cách ghép A + B</h3><ul>
+<li><b>Mark gốc</b> (vòng tròn + hai nửa tia sét) giữ đúng path cũ, chỉ thu nhỏ và đẩy về góc trên trái để nhường chỗ.</li>
+<li><b>Lỗ giữa (từ B)</b>: thay <code>&lt;&gt;</code> bằng biểu tượng app, hai tông <code>#3C36A8</code> / <code>#5AAEFF</code> như cũ. Nhìn lớn thì đọc được ở đây.</li>
+<li><b>Huy hiệu (từ A)</b>: cùng biểu tượng, phóng to, mỗi app một màu riêng. Nhìn nhỏ thì phân biệt bằng màu và hình ở đây.</li>
+<li>Hai cỡ để chọn: <b>Vừa</b> (mark 88%, huy hiệu đường kính 62 / 160) và <b>Lớn</b> (mark 82%, huy hiệu 74 / 160).</li>
+</ul></div></div>
 
-<div class="dirs">
-<div class="box rec"><h3>A · Huy hiệu góc <span class="tag">Đề xuất</span></h3>
-Mark gốc giữ nguyên 100%, kể cả <code>&lt;&gt;</code>. Thêm huy hiệu tròn ở góc phải dưới, mỗi app một màu và một biểu tượng.
-Đây chính là cách icon Wisp hiện tại đang làm (huy hiệu địa cầu cam), nên cả bộ thống nhất theo một quy tắc đã có.
-<br><b>Được:</b> nhận ra ngay là cùng một "nhà"; màu huy hiệu phân biệt app trên dock / taskbar.
-<br><b>Mất:</b> ở 16px huy hiệu chỉ còn là chấm màu, biểu tượng bên trong không đọc được.</div>
-<div class="box"><h3>B · Biểu tượng ở giữa</h3>
-Thay <code>&lt;&gt;</code> ở lỗ giữa bằng biểu tượng app, giữ hai tông màu gốc.
-<br><b>Được:</b> gọn, không thêm màu mới, mỗi logo tự đứng được.
-<br><b>Mất:</b> bỏ <code>&lt;&gt;</code>, vốn là dấu hiệu chung của cả bộ; sáu logo chỉ khác nhau ở một chi tiết nhỏ giữa tâm, khó phân biệt khi nhỏ.</div>
-</div>
+<div class="box"><h3>Thử phân biệt cả bộ ở cỡ nhỏ</h3>
+<div class="names"><span>English App</span><span>Wallio</span><span>Travel Planner</span><span>Ghosthand</span><span>Wisp (flash-app)</span><span>Lịch Việt (viet-cal)</span><span>DevDeck</span></div><div class="lineup"><h3>Vừa</h3><div class="dock lt"><div class="strip-row"><em>64px</em><img src="svg/english-app-CM-light.svg" width="64" height="64" title="English App"><img src="svg/wallio-CM-light.svg" width="64" height="64" title="Wallio"><img src="svg/travel-planner-CM-light.svg" width="64" height="64" title="Travel Planner"><img src="svg/ghosthand-CM-light.svg" width="64" height="64" title="Ghosthand"><img src="svg/wisp-CM-light.svg" width="64" height="64" title="Wisp (flash-app)"><img src="svg/viet-cal-CM-light.svg" width="64" height="64" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CM-light.svg" width="64" height="64" title="DevDeck"></div><div class="strip-row"><em>32px</em><img src="svg/english-app-CM-light.svg" width="32" height="32" title="English App"><img src="svg/wallio-CM-light.svg" width="32" height="32" title="Wallio"><img src="svg/travel-planner-CM-light.svg" width="32" height="32" title="Travel Planner"><img src="svg/ghosthand-CM-light.svg" width="32" height="32" title="Ghosthand"><img src="svg/wisp-CM-light.svg" width="32" height="32" title="Wisp (flash-app)"><img src="svg/viet-cal-CM-light.svg" width="32" height="32" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CM-light.svg" width="32" height="32" title="DevDeck"></div><div class="strip-row"><em>16px</em><img src="svg/english-app-CM-light.svg" width="16" height="16" title="English App"><img src="svg/wallio-CM-light.svg" width="16" height="16" title="Wallio"><img src="svg/travel-planner-CM-light.svg" width="16" height="16" title="Travel Planner"><img src="svg/ghosthand-CM-light.svg" width="16" height="16" title="Ghosthand"><img src="svg/wisp-CM-light.svg" width="16" height="16" title="Wisp (flash-app)"><img src="svg/viet-cal-CM-light.svg" width="16" height="16" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CM-light.svg" width="16" height="16" title="DevDeck"></div></div><div class="dock dk"><div class="strip-row"><em>64px</em><img src="svg/english-app-CM-dark.svg" width="64" height="64" title="English App"><img src="svg/wallio-CM-dark.svg" width="64" height="64" title="Wallio"><img src="svg/travel-planner-CM-dark.svg" width="64" height="64" title="Travel Planner"><img src="svg/ghosthand-CM-dark.svg" width="64" height="64" title="Ghosthand"><img src="svg/wisp-CM-dark.svg" width="64" height="64" title="Wisp (flash-app)"><img src="svg/viet-cal-CM-dark.svg" width="64" height="64" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CM-dark.svg" width="64" height="64" title="DevDeck"></div><div class="strip-row"><em>32px</em><img src="svg/english-app-CM-dark.svg" width="32" height="32" title="English App"><img src="svg/wallio-CM-dark.svg" width="32" height="32" title="Wallio"><img src="svg/travel-planner-CM-dark.svg" width="32" height="32" title="Travel Planner"><img src="svg/ghosthand-CM-dark.svg" width="32" height="32" title="Ghosthand"><img src="svg/wisp-CM-dark.svg" width="32" height="32" title="Wisp (flash-app)"><img src="svg/viet-cal-CM-dark.svg" width="32" height="32" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CM-dark.svg" width="32" height="32" title="DevDeck"></div><div class="strip-row"><em>16px</em><img src="svg/english-app-CM-dark.svg" width="16" height="16" title="English App"><img src="svg/wallio-CM-dark.svg" width="16" height="16" title="Wallio"><img src="svg/travel-planner-CM-dark.svg" width="16" height="16" title="Travel Planner"><img src="svg/ghosthand-CM-dark.svg" width="16" height="16" title="Ghosthand"><img src="svg/wisp-CM-dark.svg" width="16" height="16" title="Wisp (flash-app)"><img src="svg/viet-cal-CM-dark.svg" width="16" height="16" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CM-dark.svg" width="16" height="16" title="DevDeck"></div></div></div><div class="lineup"><h3>Lớn</h3><div class="dock lt"><div class="strip-row"><em>64px</em><img src="svg/english-app-CL-light.svg" width="64" height="64" title="English App"><img src="svg/wallio-CL-light.svg" width="64" height="64" title="Wallio"><img src="svg/travel-planner-CL-light.svg" width="64" height="64" title="Travel Planner"><img src="svg/ghosthand-CL-light.svg" width="64" height="64" title="Ghosthand"><img src="svg/wisp-CL-light.svg" width="64" height="64" title="Wisp (flash-app)"><img src="svg/viet-cal-CL-light.svg" width="64" height="64" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CL-light.svg" width="64" height="64" title="DevDeck"></div><div class="strip-row"><em>32px</em><img src="svg/english-app-CL-light.svg" width="32" height="32" title="English App"><img src="svg/wallio-CL-light.svg" width="32" height="32" title="Wallio"><img src="svg/travel-planner-CL-light.svg" width="32" height="32" title="Travel Planner"><img src="svg/ghosthand-CL-light.svg" width="32" height="32" title="Ghosthand"><img src="svg/wisp-CL-light.svg" width="32" height="32" title="Wisp (flash-app)"><img src="svg/viet-cal-CL-light.svg" width="32" height="32" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CL-light.svg" width="32" height="32" title="DevDeck"></div><div class="strip-row"><em>16px</em><img src="svg/english-app-CL-light.svg" width="16" height="16" title="English App"><img src="svg/wallio-CL-light.svg" width="16" height="16" title="Wallio"><img src="svg/travel-planner-CL-light.svg" width="16" height="16" title="Travel Planner"><img src="svg/ghosthand-CL-light.svg" width="16" height="16" title="Ghosthand"><img src="svg/wisp-CL-light.svg" width="16" height="16" title="Wisp (flash-app)"><img src="svg/viet-cal-CL-light.svg" width="16" height="16" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CL-light.svg" width="16" height="16" title="DevDeck"></div></div><div class="dock dk"><div class="strip-row"><em>64px</em><img src="svg/english-app-CL-dark.svg" width="64" height="64" title="English App"><img src="svg/wallio-CL-dark.svg" width="64" height="64" title="Wallio"><img src="svg/travel-planner-CL-dark.svg" width="64" height="64" title="Travel Planner"><img src="svg/ghosthand-CL-dark.svg" width="64" height="64" title="Ghosthand"><img src="svg/wisp-CL-dark.svg" width="64" height="64" title="Wisp (flash-app)"><img src="svg/viet-cal-CL-dark.svg" width="64" height="64" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CL-dark.svg" width="64" height="64" title="DevDeck"></div><div class="strip-row"><em>32px</em><img src="svg/english-app-CL-dark.svg" width="32" height="32" title="English App"><img src="svg/wallio-CL-dark.svg" width="32" height="32" title="Wallio"><img src="svg/travel-planner-CL-dark.svg" width="32" height="32" title="Travel Planner"><img src="svg/ghosthand-CL-dark.svg" width="32" height="32" title="Ghosthand"><img src="svg/wisp-CL-dark.svg" width="32" height="32" title="Wisp (flash-app)"><img src="svg/viet-cal-CL-dark.svg" width="32" height="32" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CL-dark.svg" width="32" height="32" title="DevDeck"></div><div class="strip-row"><em>16px</em><img src="svg/english-app-CL-dark.svg" width="16" height="16" title="English App"><img src="svg/wallio-CL-dark.svg" width="16" height="16" title="Wallio"><img src="svg/travel-planner-CL-dark.svg" width="16" height="16" title="Travel Planner"><img src="svg/ghosthand-CL-dark.svg" width="16" height="16" title="Ghosthand"><img src="svg/wisp-CL-dark.svg" width="16" height="16" title="Wisp (flash-app)"><img src="svg/viet-cal-CL-dark.svg" width="16" height="16" title="Lịch Việt (viet-cal)"><img src="svg/dev-deck-CL-dark.svg" width="16" height="16" title="DevDeck"></div></div></div>
+<p style="margin:6px 0 0;color:var(--mu);font-size:.85rem">Đây là phép thử chính: ở 16–32px, app nào cũng phải nhận ra được chỉ bằng màu huy hiệu.</p></div>
 
-<section id="english-app">
-<h2>English App</h2>
-<div class="row"><figure class="lt"><img src="../logos/english-app-light.svg" alt="Bản gốc"><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/english-app-A-light.svg" alt="A · light"><figcaption>A · light</figcaption></figure><figure class="dk"><img src="svg/english-app-A-dark.svg" alt="A · dark"><figcaption>A · dark</figcaption></figure><figure class="lt"><img src="svg/english-app-B-light.svg" alt="B · light"><figcaption>B · light</figcaption></figure><figure class="dk"><img src="svg/english-app-B-dark.svg" alt="B · dark"><figcaption>B · dark</figcaption></figure></div>
-<div class="meta">
- <p><span>Yếu tố phụ</span>Chữ <b>Aa</b>. Học ngôn ngữ, đọc được ngay là app chữ / từ vựng.</p>
- <p><span>Màu huy hiệu (A)</span>Cam <code>#EA580C</code>, lấy từ icon app hiện tại (nền gradient cam).</p>
- <p class="sm"><span>Kích thước nhỏ</span><img src="svg/english-app-A-light.svg" width="64" height="64" alt="A 64px"><img src="svg/english-app-A-light.svg" width="32" height="32" alt="A 32px"><img src="svg/english-app-A-light.svg" width="16" height="16" alt="A 16px"><img src="svg/english-app-B-light.svg" width="64" height="64" alt="B 64px"><img src="svg/english-app-B-light.svg" width="32" height="32" alt="B 32px"><img src="svg/english-app-B-light.svg" width="16" height="16" alt="B 16px"><em>A 64 · 32 · 16 &nbsp;|&nbsp; B 64 · 32 · 16</em></p>
-</div>
-</section><section id="wallio">
-<h2>Wallio</h2>
-<div class="row"><figure class="lt"><img src="../logos/wallio.svg" alt="Bản gốc"><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/wallio-A-light.svg" alt="A · light"><figcaption>A · light</figcaption></figure><figure class="dk"><img src="svg/wallio-A-dark.svg" alt="A · dark"><figcaption>A · dark</figcaption></figure><figure class="lt"><img src="svg/wallio-B-light.svg" alt="B · light"><figcaption>B · light</figcaption></figure><figure class="dk"><img src="svg/wallio-B-dark.svg" alt="B · dark"><figcaption>B · dark</figcaption></figure></div>
-<div class="meta">
- <p><span>Yếu tố phụ</span><b>Ví</b> có túi thẻ. Quản lý thu chi: ví là hình quen thuộc nhất cho tiền cá nhân.</p>
- <p><span>Màu huy hiệu (A)</span>Xanh lục <code>#10B981</code>: màu "tiền", "thu" trong app.</p>
- <p class="sm"><span>Kích thước nhỏ</span><img src="svg/wallio-A-light.svg" width="64" height="64" alt="A 64px"><img src="svg/wallio-A-light.svg" width="32" height="32" alt="A 32px"><img src="svg/wallio-A-light.svg" width="16" height="16" alt="A 16px"><img src="svg/wallio-B-light.svg" width="64" height="64" alt="B 64px"><img src="svg/wallio-B-light.svg" width="32" height="32" alt="B 32px"><img src="svg/wallio-B-light.svg" width="16" height="16" alt="B 16px"><em>A 64 · 32 · 16 &nbsp;|&nbsp; B 64 · 32 · 16</em></p>
-</div>
-</section><section id="travel-planner">
-<h2>Travel Planner</h2>
-<div class="row"><figure class="lt"><img src="../logos/travel-planner.svg" alt="Bản gốc"><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/travel-planner-A-light.svg" alt="A · light"><figcaption>A · light</figcaption></figure><figure class="dk"><img src="svg/travel-planner-A-dark.svg" alt="A · dark"><figcaption>A · dark</figcaption></figure><figure class="lt"><img src="svg/travel-planner-B-light.svg" alt="B · light"><figcaption>B · light</figcaption></figure><figure class="dk"><img src="svg/travel-planner-B-dark.svg" alt="B · dark"><figcaption>B · dark</figcaption></figure></div>
-<div class="meta">
- <p><span>Yếu tố phụ</span><b>Ghim bản đồ</b>. App xoay quanh địa điểm và bản đồ; ghim là thứ người dùng bấm nhiều nhất.</p>
- <p><span>Màu huy hiệu (A)</span>Gradient indigo → violet → fuchsia, đúng brand trong CLAUDE.md của app.</p>
- <p class="sm"><span>Kích thước nhỏ</span><img src="svg/travel-planner-A-light.svg" width="64" height="64" alt="A 64px"><img src="svg/travel-planner-A-light.svg" width="32" height="32" alt="A 32px"><img src="svg/travel-planner-A-light.svg" width="16" height="16" alt="A 16px"><img src="svg/travel-planner-B-light.svg" width="64" height="64" alt="B 64px"><img src="svg/travel-planner-B-light.svg" width="32" height="32" alt="B 32px"><img src="svg/travel-planner-B-light.svg" width="16" height="16" alt="B 16px"><em>A 64 · 32 · 16 &nbsp;|&nbsp; B 64 · 32 · 16</em></p>
-</div>
-</section><section id="ghosthand">
-<h2>Ghosthand</h2>
-<div class="row"><figure class="lt"><img src="../logos/ghosthand.svg" alt="Bản gốc"><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/ghosthand-A-light.svg" alt="A · light"><figcaption>A · light</figcaption></figure><figure class="dk"><img src="svg/ghosthand-A-dark.svg" alt="A · dark"><figcaption>A · dark</figcaption></figure><figure class="lt"><img src="svg/ghosthand-B-light.svg" alt="B · light"><figcaption>B · light</figcaption></figure><figure class="dk"><img src="svg/ghosthand-B-dark.svg" alt="B · dark"><figcaption>B · dark</figcaption></figure></div>
-<div class="meta">
- <p><span>Yếu tố phụ</span><b>Con trỏ chuột</b> + tia click. Tự động click theo kịch bản: con trỏ đang bấm nói đúng việc app làm.</p>
- <p><span>Màu huy hiệu (A)</span>Xám đá <code>#334155</code>: công cụ chạy nền, không tranh màu với mark.</p>
- <p class="sm"><span>Kích thước nhỏ</span><img src="svg/ghosthand-A-light.svg" width="64" height="64" alt="A 64px"><img src="svg/ghosthand-A-light.svg" width="32" height="32" alt="A 32px"><img src="svg/ghosthand-A-light.svg" width="16" height="16" alt="A 16px"><img src="svg/ghosthand-B-light.svg" width="64" height="64" alt="B 64px"><img src="svg/ghosthand-B-light.svg" width="32" height="32" alt="B 32px"><img src="svg/ghosthand-B-light.svg" width="16" height="16" alt="B 16px"><em>A 64 · 32 · 16 &nbsp;|&nbsp; B 64 · 32 · 16</em></p>
-</div>
-</section><section id="wisp">
-<h2>Wisp (flash-app)</h2>
-<div class="row"><figure class="lt"><img src="../logos/wisp-icon.png" alt="Bản gốc"><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/wisp-A-light.svg" alt="A · light"><figcaption>A · light</figcaption></figure><figure class="dk"><img src="svg/wisp-A-dark.svg" alt="A · dark"><figcaption>A · dark</figcaption></figure><figure class="lt"><img src="svg/wisp-B-light.svg" alt="B · light"><figcaption>B · light</figcaption></figure><figure class="dk"><img src="svg/wisp-B-dark.svg" alt="B · dark"><figcaption>B · dark</figcaption></figure></div>
-<div class="meta">
- <p><span>Yếu tố phụ</span><b>Quả địa cầu</b>. Trình duyệt. Giữ ý huy hiệu địa cầu cam đang có, chỉ vẽ lại cho cùng nét với bộ.</p>
- <p><span>Màu huy hiệu (A)</span>Cam <code>#FF6B3D</code>, giữ màu huy hiệu cũ.</p>
- <p class="sm"><span>Kích thước nhỏ</span><img src="svg/wisp-A-light.svg" width="64" height="64" alt="A 64px"><img src="svg/wisp-A-light.svg" width="32" height="32" alt="A 32px"><img src="svg/wisp-A-light.svg" width="16" height="16" alt="A 16px"><img src="svg/wisp-B-light.svg" width="64" height="64" alt="B 64px"><img src="svg/wisp-B-light.svg" width="32" height="32" alt="B 32px"><img src="svg/wisp-B-light.svg" width="16" height="16" alt="B 16px"><em>A 64 · 32 · 16 &nbsp;|&nbsp; B 64 · 32 · 16</em></p>
-</div>
-</section><section id="dev-deck">
-<h2>DevDeck</h2>
-<div class="row"><figure class="lt none"><div>Chưa có logo</div><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/dev-deck-A-light.svg" alt="A · light"><figcaption>A · light</figcaption></figure><figure class="dk"><img src="svg/dev-deck-A-dark.svg" alt="A · dark"><figcaption>A · dark</figcaption></figure><figure class="lt"><img src="svg/dev-deck-B-light.svg" alt="B · light"><figcaption>B · light</figcaption></figure><figure class="dk"><img src="svg/dev-deck-B-dark.svg" alt="B · dark"><figcaption>B · dark</figcaption></figure></div>
-<div class="meta">
- <p><span>Yếu tố phụ</span><b>Cột biểu đồ</b>. Dashboard token AI + trạng thái git: số liệu theo cột.</p>
- <p><span>Màu huy hiệu (A)</span>Xanh lá <code>#30CF43</code> / chữ <code>#0C1A0E</code>, đúng <code>--accent</code> / <code>--on-accent</code> của DevDeck.</p>
- <p class="sm"><span>Kích thước nhỏ</span><img src="svg/dev-deck-A-light.svg" width="64" height="64" alt="A 64px"><img src="svg/dev-deck-A-light.svg" width="32" height="32" alt="A 32px"><img src="svg/dev-deck-A-light.svg" width="16" height="16" alt="A 16px"><img src="svg/dev-deck-B-light.svg" width="64" height="64" alt="B 64px"><img src="svg/dev-deck-B-light.svg" width="32" height="32" alt="B 32px"><img src="svg/dev-deck-B-light.svg" width="16" height="16" alt="B 16px"><em>A 64 · 32 · 16 &nbsp;|&nbsp; B 64 · 32 · 16</em></p>
-</div>
-</section>
+<section id="english-app"><h2>English App</h2><div class="row"><figure class="lt"><img src="../logos/english-app-light.svg" alt="Bản gốc"><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/english-app-CM-light.svg" alt="Vừa · light"><figcaption>Vừa · light</figcaption></figure><figure class="dk"><img src="svg/english-app-CM-dark.svg" alt="Vừa · dark"><figcaption>Vừa · dark</figcaption></figure><figure class="lt"><img src="svg/english-app-CL-light.svg" alt="Lớn · light"><figcaption>Lớn · light</figcaption></figure><figure class="dk"><img src="svg/english-app-CL-dark.svg" alt="Lớn · dark"><figcaption>Lớn · dark</figcaption></figure></div><div class="meta">
+<p><span>Yếu tố phụ</span>Chữ <b>Aa</b>: học ngôn ngữ, đọc ra ngay là app chữ / từ vựng.</p><p><span>Màu huy hiệu</span>Cam hổ phách <code>#D97706</code>, từ gradient icon app hiện tại.</p>
+<p class="sm"><span>Cỡ nhỏ (48 · 32 · 16)</span><span class="sz"><b>A cũ</b><img src="svg/english-app-A-light.svg" width="48" height="48"><img src="svg/english-app-A-light.svg" width="32" height="32"><img src="svg/english-app-A-light.svg" width="16" height="16"></span><span class="sz"><b>Vừa</b><img src="svg/english-app-CM-light.svg" width="48" height="48"><img src="svg/english-app-CM-light.svg" width="32" height="32"><img src="svg/english-app-CM-light.svg" width="16" height="16"></span><span class="sz"><b>Lớn</b><img src="svg/english-app-CL-light.svg" width="48" height="48"><img src="svg/english-app-CL-light.svg" width="32" height="32"><img src="svg/english-app-CL-light.svg" width="16" height="16"></span></p></div></section><section id="wallio"><h2>Wallio</h2><div class="row"><figure class="lt"><img src="../logos/wallio.svg" alt="Bản gốc"><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/wallio-CM-light.svg" alt="Vừa · light"><figcaption>Vừa · light</figcaption></figure><figure class="dk"><img src="svg/wallio-CM-dark.svg" alt="Vừa · dark"><figcaption>Vừa · dark</figcaption></figure><figure class="lt"><img src="svg/wallio-CL-light.svg" alt="Lớn · light"><figcaption>Lớn · light</figcaption></figure><figure class="dk"><img src="svg/wallio-CL-dark.svg" alt="Lớn · dark"><figcaption>Lớn · dark</figcaption></figure></div><div class="meta">
+<p><span>Yếu tố phụ</span><b>Ví</b> có túi thẻ: quản lý thu chi, ví là hình quen nhất cho tiền cá nhân.</p><p><span>Màu huy hiệu</span>Vàng <code>#EAB308</code>, icon nâu đậm: màu đồng tiền. <i>Đổi từ xanh lục</i> để khỏi trùng Lịch Việt.</p>
+<p class="sm"><span>Cỡ nhỏ (48 · 32 · 16)</span><span class="sz"><b>A cũ</b><img src="svg/wallio-A-light.svg" width="48" height="48"><img src="svg/wallio-A-light.svg" width="32" height="32"><img src="svg/wallio-A-light.svg" width="16" height="16"></span><span class="sz"><b>Vừa</b><img src="svg/wallio-CM-light.svg" width="48" height="48"><img src="svg/wallio-CM-light.svg" width="32" height="32"><img src="svg/wallio-CM-light.svg" width="16" height="16"></span><span class="sz"><b>Lớn</b><img src="svg/wallio-CL-light.svg" width="48" height="48"><img src="svg/wallio-CL-light.svg" width="32" height="32"><img src="svg/wallio-CL-light.svg" width="16" height="16"></span></p></div></section><section id="travel-planner"><h2>Travel Planner</h2><div class="row"><figure class="lt"><img src="../logos/travel-planner.svg" alt="Bản gốc"><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/travel-planner-CM-light.svg" alt="Vừa · light"><figcaption>Vừa · light</figcaption></figure><figure class="dk"><img src="svg/travel-planner-CM-dark.svg" alt="Vừa · dark"><figcaption>Vừa · dark</figcaption></figure><figure class="lt"><img src="svg/travel-planner-CL-light.svg" alt="Lớn · light"><figcaption>Lớn · light</figcaption></figure><figure class="dk"><img src="svg/travel-planner-CL-dark.svg" alt="Lớn · dark"><figcaption>Lớn · dark</figcaption></figure></div><div class="meta">
+<p><span>Yếu tố phụ</span><b>Ghim bản đồ</b>: app xoay quanh địa điểm và bản đồ.</p><p><span>Màu huy hiệu</span>Gradient indigo → violet → fuchsia, đúng brand của app.</p>
+<p class="sm"><span>Cỡ nhỏ (48 · 32 · 16)</span><span class="sz"><b>A cũ</b><img src="svg/travel-planner-A-light.svg" width="48" height="48"><img src="svg/travel-planner-A-light.svg" width="32" height="32"><img src="svg/travel-planner-A-light.svg" width="16" height="16"></span><span class="sz"><b>Vừa</b><img src="svg/travel-planner-CM-light.svg" width="48" height="48"><img src="svg/travel-planner-CM-light.svg" width="32" height="32"><img src="svg/travel-planner-CM-light.svg" width="16" height="16"></span><span class="sz"><b>Lớn</b><img src="svg/travel-planner-CL-light.svg" width="48" height="48"><img src="svg/travel-planner-CL-light.svg" width="32" height="32"><img src="svg/travel-planner-CL-light.svg" width="16" height="16"></span></p></div></section><section id="ghosthand"><h2>Ghosthand</h2><div class="row"><figure class="lt"><img src="../logos/ghosthand.svg" alt="Bản gốc"><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/ghosthand-CM-light.svg" alt="Vừa · light"><figcaption>Vừa · light</figcaption></figure><figure class="dk"><img src="svg/ghosthand-CM-dark.svg" alt="Vừa · dark"><figcaption>Vừa · dark</figcaption></figure><figure class="lt"><img src="svg/ghosthand-CL-light.svg" alt="Lớn · light"><figcaption>Lớn · light</figcaption></figure><figure class="dk"><img src="svg/ghosthand-CL-dark.svg" alt="Lớn · dark"><figcaption>Lớn · dark</figcaption></figure></div><div class="meta">
+<p><span>Yếu tố phụ</span><b>Con trỏ chuột</b> + tia click: tự động click theo kịch bản.</p><p><span>Màu huy hiệu</span>Xanh mòng két <code>#0D9488</code>. <i>Đổi từ xám đá</i> để khỏi trùng nền tối của DevDeck.</p>
+<p class="sm"><span>Cỡ nhỏ (48 · 32 · 16)</span><span class="sz"><b>A cũ</b><img src="svg/ghosthand-A-light.svg" width="48" height="48"><img src="svg/ghosthand-A-light.svg" width="32" height="32"><img src="svg/ghosthand-A-light.svg" width="16" height="16"></span><span class="sz"><b>Vừa</b><img src="svg/ghosthand-CM-light.svg" width="48" height="48"><img src="svg/ghosthand-CM-light.svg" width="32" height="32"><img src="svg/ghosthand-CM-light.svg" width="16" height="16"></span><span class="sz"><b>Lớn</b><img src="svg/ghosthand-CL-light.svg" width="48" height="48"><img src="svg/ghosthand-CL-light.svg" width="32" height="32"><img src="svg/ghosthand-CL-light.svg" width="16" height="16"></span></p></div></section><section id="wisp"><h2>Wisp (flash-app)</h2><div class="row"><figure class="lt"><img src="../logos/wisp-icon.png" alt="Bản gốc"><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/wisp-CM-light.svg" alt="Vừa · light"><figcaption>Vừa · light</figcaption></figure><figure class="dk"><img src="svg/wisp-CM-dark.svg" alt="Vừa · dark"><figcaption>Vừa · dark</figcaption></figure><figure class="lt"><img src="svg/wisp-CL-light.svg" alt="Lớn · light"><figcaption>Lớn · light</figcaption></figure><figure class="dk"><img src="svg/wisp-CL-dark.svg" alt="Lớn · dark"><figcaption>Lớn · dark</figcaption></figure></div><div class="meta">
+<p><span>Yếu tố phụ</span><b>Quả địa cầu</b>: trình duyệt; giữ ý huy hiệu địa cầu đang có.</p><p><span>Màu huy hiệu</span>Đỏ hồng <code>#E11D48</code>. <i>Đổi từ cam</i> để khỏi trùng English App.</p>
+<p class="sm"><span>Cỡ nhỏ (48 · 32 · 16)</span><span class="sz"><b>A cũ</b><img src="svg/wisp-A-light.svg" width="48" height="48"><img src="svg/wisp-A-light.svg" width="32" height="32"><img src="svg/wisp-A-light.svg" width="16" height="16"></span><span class="sz"><b>Vừa</b><img src="svg/wisp-CM-light.svg" width="48" height="48"><img src="svg/wisp-CM-light.svg" width="32" height="32"><img src="svg/wisp-CM-light.svg" width="16" height="16"></span><span class="sz"><b>Lớn</b><img src="svg/wisp-CL-light.svg" width="48" height="48"><img src="svg/wisp-CL-light.svg" width="32" height="32"><img src="svg/wisp-CL-light.svg" width="16" height="16"></span></p></div></section><section id="viet-cal"><h2>Lịch Việt (viet-cal)</h2><div class="row"><figure class="lt"><img src="../logos/viet-cal.svg" alt="Bản gốc"><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/viet-cal-CM-light.svg" alt="Vừa · light"><figcaption>Vừa · light</figcaption></figure><figure class="dk"><img src="svg/viet-cal-CM-dark.svg" alt="Vừa · dark"><figcaption>Vừa · dark</figcaption></figure><figure class="lt"><img src="svg/viet-cal-CL-light.svg" alt="Lớn · light"><figcaption>Lớn · light</figcaption></figure><figure class="dk"><img src="svg/viet-cal-CL-dark.svg" alt="Lớn · dark"><figcaption>Lớn · dark</figcaption></figure></div><div class="meta">
+<p><span>Yếu tố phụ</span><b>Tờ lịch</b> + trăng khuyết: lịch Dương và lịch Âm; trăng khuyết nói phần "Âm".</p><p><span>Màu huy hiệu</span>Gradient xanh lá <code>#48E596 → #087A46</code>, đúng icon app hiện tại.</p>
+<p class="sm"><span>Cỡ nhỏ (48 · 32 · 16)</span><span class="sz"><b>A cũ</b><img src="svg/viet-cal-A-light.svg" width="48" height="48"><img src="svg/viet-cal-A-light.svg" width="32" height="32"><img src="svg/viet-cal-A-light.svg" width="16" height="16"></span><span class="sz"><b>Vừa</b><img src="svg/viet-cal-CM-light.svg" width="48" height="48"><img src="svg/viet-cal-CM-light.svg" width="32" height="32"><img src="svg/viet-cal-CM-light.svg" width="16" height="16"></span><span class="sz"><b>Lớn</b><img src="svg/viet-cal-CL-light.svg" width="48" height="48"><img src="svg/viet-cal-CL-light.svg" width="32" height="32"><img src="svg/viet-cal-CL-light.svg" width="16" height="16"></span></p></div></section><section id="dev-deck"><h2>DevDeck</h2><div class="row"><figure class="lt none"><div>Chưa có logo</div><figcaption>Bản gốc</figcaption></figure><figure class="lt"><img src="svg/dev-deck-CM-light.svg" alt="Vừa · light"><figcaption>Vừa · light</figcaption></figure><figure class="dk"><img src="svg/dev-deck-CM-dark.svg" alt="Vừa · dark"><figcaption>Vừa · dark</figcaption></figure><figure class="lt"><img src="svg/dev-deck-CL-light.svg" alt="Lớn · light"><figcaption>Lớn · light</figcaption></figure><figure class="dk"><img src="svg/dev-deck-CL-dark.svg" alt="Lớn · dark"><figcaption>Lớn · dark</figcaption></figure></div><div class="meta">
+<p><span>Yếu tố phụ</span><b>Cột biểu đồ</b>: dashboard token AI và trạng thái git.</p><p><span>Màu huy hiệu</span>Nền tối <code>#1C1E21</code> + cột xanh <code>#30CF43</code>, đúng giao diện tối và accent của DevDeck.</p>
+<p class="sm"><span>Cỡ nhỏ (48 · 32 · 16)</span><span class="sz"><b>A cũ</b><img src="svg/dev-deck-A-light.svg" width="48" height="48"><img src="svg/dev-deck-A-light.svg" width="32" height="32"><img src="svg/dev-deck-A-light.svg" width="16" height="16"></span><span class="sz"><b>Vừa</b><img src="svg/dev-deck-CM-light.svg" width="48" height="48"><img src="svg/dev-deck-CM-light.svg" width="32" height="32"><img src="svg/dev-deck-CM-light.svg" width="16" height="16"></span><span class="sz"><b>Lớn</b><img src="svg/dev-deck-CL-light.svg" width="48" height="48"><img src="svg/dev-deck-CL-light.svg" width="32" height="32"><img src="svg/dev-deck-CL-light.svg" width="16" height="16"></span></p></div></section>
 
-<div class="box">
-<h3>Cần bạn chốt</h3>
-<ul>
-<li><b>Hướng A hay B</b> (hoặc A cho icon app, B cho favicon / chỗ nhỏ).</li>
-<li><b>Yếu tố phụ từng app</b> có đúng ý không, nhất là Ghosthand (con trỏ hay hình "bóng ma") và DevDeck (biểu đồ hay nhánh git).</li>
-<li><b>Màu huy hiệu</b>: English App và Wisp đều cam, có muốn đổi một bên không.</li>
-</ul>
-</div>
-<div class="box">
-<h3>Sau khi chốt</h3>
-<ul>
-<li>Xuất bộ đủ cho mỗi app: logo light / dark, icon app (nền vuông bo góc kiểu Ghosthand / Wisp), favicon, PNG 192 / 512 / 1024.</li>
-<li>Thay file vào từng repo và cập nhật Logo Hub.</li>
-</ul>
-<p style="margin:10px 0 0;color:var(--mu);font-size:.85rem">Logo mẫu sinh bằng <code>scripts/gen-concepts.py</code>; đổi biểu tượng / màu ở đó rồi chạy lại.</p>
-</div>
+<div class="box"><h3>Được / mất</h3><ul>
+<li><b>Được:</b> ở 16–32px vẫn phân biệt được 7 app bằng màu huy hiệu (bản A cũ thì gần như giống nhau). Nhìn lớn có biểu tượng cả ở giữa lẫn huy hiệu.</li>
+<li><b>Mất:</b> mất <code>&lt;&gt;</code> ở giữa. Huy hiệu che phần cuối nhánh tia sét dưới; cỡ Lớn che nhiều hơn cỡ Vừa.</li>
+<li><b>Đổi màu so với bản trước</b> để 7 màu không trùng: Wallio sang vàng, Ghosthand sang xanh mòng két, Wisp sang đỏ hồng.</li>
+</ul></div>
+
+<div class="box"><h3>Cần bạn chốt</h3><ul>
+<li>Cỡ huy hiệu: <b>Vừa</b> hay <b>Lớn</b>.</li>
+<li>Màu huy hiệu từng app, nhất là 3 màu đã đổi (Wallio, Ghosthand, Wisp).</li>
+<li>Biểu tượng từng app có đúng ý chưa (Ghosthand: con trỏ hay bóng ma; DevDeck: biểu đồ hay nhánh git).</li>
+</ul></div>
+
+<div class="box"><h3>Ghi chú</h3><ul>
+<li><code>viet-cal/public/apple-touch-icon.png</code> trông như bị cắt: chỉ thấy góc nền xanh và một mép vòng tròn. Nên xuất lại khi thay logo.</li>
+<li>Sau khi chốt: xuất cho mỗi app bản light / dark, icon app nền vuông bo góc, favicon, PNG 192 / 512 / 1024; thay vào từng repo và Logo Hub.</li>
+<li>Logo sinh bằng <code>scripts/gen-concepts.py</code>, trang này bằng <code>scripts/gen-review.py</code>.</li>
+</ul></div>
 </div></body></html>
