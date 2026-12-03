@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { downloadPng, downloadSvg } from './download.js'
+import { downloadPng, downloadSvg, srcOf } from './download.js'
 
 const PRESETS = [64, 128, 256, 512, 1024, 2048]
 const clamp = n => Math.min(4096, Math.max(16, Math.round(n) || 1024))
@@ -14,11 +14,11 @@ function Item({ logo, size }) {
   return (
     <div className="m-item">
       <div className={`preview ${logo.theme === 'dark' ? 'dark' : 'light'}`}>
-        <img src={logo.svg} alt={logo.label} />
+        <img src={srcOf(logo)} alt={logo.label} />
       </div>
       <div className="m-label">{logo.label}</div>
       <div className="m-btns">
-        <button onClick={() => downloadSvg(logo.svg)}>⬇ SVG</button>
+        {logo.svg && <button onClick={() => downloadSvg(logo)}>⬇ SVG</button>}
         <button onClick={png} disabled={busy}>{busy ? '...' : `⬇ PNG ${size}`}</button>
       </div>
     </div>
@@ -50,7 +50,7 @@ export default function AppModal({ app, onClose }) {
           <span>px</span>
         </div>
         <div className="m-grid">
-          {app.logos.map(l => <Item key={l.svg} logo={l} size={clamp(size)} />)}
+          {app.logos.map(l => <Item key={srcOf(l)} logo={l} size={clamp(size)} />)}
         </div>
         <div className="lb-foot">
           <span>SVG là vector, không phụ thuộc kích thước</span>

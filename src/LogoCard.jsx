@@ -1,10 +1,12 @@
+import { srcOf } from './download.js'
+
 // Chọn logo đại diện cho thẻ theo công tắc chung Light/Dark/Cả hai
 export function cover(app, mode) {
   const light = app.logos.find(l => l.theme !== 'dark')
   const dark = app.logos.find(l => l.theme === 'dark')
-  const L = { key: 'light', src: light.svg, bg: 'light' }
+  const L = { key: 'light', src: srcOf(light), bg: 'light' }
   if (!dark) return [L]
-  const D = { key: 'dark', src: dark.svg, bg: 'dark' }
+  const D = { key: 'dark', src: srcOf(dark), bg: 'dark' }
   return mode === 'light' ? [L] : mode === 'dark' ? [D] : [L, D]
 }
 

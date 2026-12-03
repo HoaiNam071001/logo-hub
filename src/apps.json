@@ -4,10 +4,84 @@
     "description": "Ứng dụng học tiếng Anh",
     "repo": "https://github.com/HoaiNam071001/english-app",
     "logos": [
-      { "label": "Logo (light)", "theme": "light", "svg": "logos/english-app-light.svg" },
-      { "label": "Logo (dark)", "theme": "dark", "svg": "logos/english-app-dark.svg" },
-      { "label": "Logo nền trắng", "theme": "any", "svg": "logos/english-app-square.svg" },
-      { "label": "Icon app (nền cam)", "theme": "any", "svg": "logos/english-app-icon.svg" }
+      {
+        "label": "Logo (light)",
+        "theme": "light",
+        "svg": "logos/english-app-light.svg"
+      },
+      {
+        "label": "Logo (dark)",
+        "theme": "dark",
+        "svg": "logos/english-app-dark.svg"
+      },
+      {
+        "label": "Logo nền trắng",
+        "theme": "any",
+        "svg": "logos/english-app-square.svg"
+      },
+      {
+        "label": "Icon app (nền cam)",
+        "theme": "any",
+        "svg": "logos/english-app-icon.svg"
+      }
+    ]
+  },
+  {
+    "name": "Wallio",
+    "description": "Quản lý thu chi cá nhân",
+    "repo": "https://github.com/HoaiNam071001/wallio",
+    "logos": [
+      {
+        "label": "Logo",
+        "theme": "light",
+        "svg": "logos/wallio.svg"
+      }
+    ]
+  },
+  {
+    "name": "Travel Planner",
+    "description": "Lên kế hoạch đi chơi",
+    "repo": "https://github.com/HoaiNam071001/travel-planner",
+    "logos": [
+      {
+        "label": "Logo",
+        "theme": "light",
+        "svg": "logos/travel-planner.svg"
+      },
+      {
+        "label": "Icon app (nền gradient)",
+        "theme": "any",
+        "svg": "logos/travel-planner-icon.svg"
+      }
+    ]
+  },
+  {
+    "name": "Ghosthand",
+    "description": "Tự động click theo kịch bản flow",
+    "repo": "https://github.com/HoaiNam071001/ghosthand",
+    "logos": [
+      {
+        "label": "Logo nền trắng",
+        "theme": "any",
+        "svg": "logos/ghosthand.svg"
+      },
+      {
+        "label": "Icon macOS",
+        "theme": "any",
+        "png": "logos/ghosthand-icon.png"
+      }
+    ]
+  },
+  {
+    "name": "Wisp",
+    "description": "Trình duyệt Electron mở webgame Flash (flash-app)",
+    "repo": "https://github.com/HoaiNam071001/Wisp",
+    "logos": [
+      {
+        "label": "Icon app",
+        "theme": "any",
+        "png": "logos/wisp-icon.png"
+      }
     ]
   }
 ]

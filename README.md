@@ -21,7 +21,7 @@ npm run build    # ra thư mục dist/
      ]
    }
    ```
-   `theme`: `light` | `dark` | `any` (quyết định nền xem trước). Bấm app → modal có tất cả logo, tải SVG hoặc PNG (PNG được vẽ từ SVG, chọn kích thước 64–4096px trong modal; muốn dùng PNG có sẵn thì thêm `"png": "logos/x.png"`).
+   `theme`: `light` | `dark` | `any` (quyết định nền xem trước). Bấm app → modal có tất cả logo, tải SVG hoặc PNG (PNG được vẽ từ SVG, chọn kích thước 64–4096px trong modal; logo chỉ có PNG thì dùng `"png": "logos/x.png"` thay cho `svg`, khi đó không có nút tải SVG).
 
 ## Cấu trúc
 - `src/App.jsx` – trang chính + tìm kiếm
