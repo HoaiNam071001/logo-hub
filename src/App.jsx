@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import apps from './apps.json'
 import LogoCard from './LogoCard.jsx'
-import Lightbox from './Lightbox.jsx'
+import AppModal from './AppModal.jsx'
 import useTheme from './useTheme.js'
 import useLogoMode, { MODES } from './useLogoMode.js'
 
@@ -30,9 +30,9 @@ export default function App() {
         </div>
       </header>
       <main id="grid">
-        {list.map(a => <LogoCard key={a.name} app={a} mode={mode} onPreview={setOpen} />)}
+        {list.map(a => <LogoCard key={a.name} app={a} mode={mode} onOpen={setOpen} />)}
       </main>
-      {open && <Lightbox app={open} mode={mode} onClose={() => setOpen(null)} />}
+      {open && <AppModal app={open} onClose={() => setOpen(null)} />}
       {list.length === 0 && <p id="empty">Không có app nào.</p>}
     </>
   )

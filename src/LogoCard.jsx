@@ -1,36 +1,26 @@
-const fileName = p => p.split('/').pop()
-
-// Trả về các bản logo cần hiển thị theo công tắc chung
-export function variants({ logo, logoDark }, mode) {
-  const light = { key: 'light', src: logo, bg: 'light' }
-  if (!logoDark) return [light] // app chỉ có 1 bản
-  const dark = { key: 'dark', src: logoDark, bg: 'dark' }
-  if (mode === 'light') return [light]
-  if (mode === 'dark') return [dark]
-  return [light, dark]
+// Chọn logo đại diện cho thẻ theo công tắc chung Light/Dark/Cả hai
+export function cover(app, mode) {
+  const light = app.logos.find(l => l.theme !== 'dark')
+  const dark = app.logos.find(l => l.theme === 'dark')
+  const L = { key: 'light', src: light.svg, bg: 'light' }
+  if (!dark) return [L]
+  const D = { key: 'dark', src: dark.svg, bg: 'dark' }
+  return mode === 'light' ? [L] : mode === 'dark' ? [D] : [L, D]
 }
 
-export default function LogoCard({ app, mode, onPreview }) {
-  const list = variants(app, mode)
+export default function LogoCard({ app, mode, onOpen }) {
   return (
-    <div className="card">
-      <button className="previews" onClick={() => onPreview(app)} title="Xem logo lớn" aria-label={`Xem logo ${app.name} lớn`}>
-        {list.map(v => (
+    <button className="card" onClick={() => onOpen(app)} aria-label={`Xem logo ${app.name}`}>
+      <div className="previews">
+        {cover(app, mode).map(v => (
           <div key={v.key} className={`preview ${v.bg}`}>
-            <img src={v.src} alt={`${app.name} ${v.key}`} />
+            <img src={v.src} alt="" />
           </div>
         ))}
-      </button>
-      <a className="open" href={app.repo} target="_blank" rel="noopener noreferrer">
-        <h2>{app.name}</h2>
-        <p>{app.description}</p>
-      </a>
-      <div className="dls">
-        {list.map(v => (
-          <a key={v.key} className="dl" href={v.src} download={fileName(v.src)}
-             title={`Tải logo ${v.key}`} aria-label={`Tải logo ${v.key} ${app.name}`}>⬇</a>
-        ))}
       </div>
-    </div>
+      <h2>{app.name}</h2>
+      <p>{app.description}</p>
+      <small>{app.logos.length} logo</small>
+    </button>
   )
 }

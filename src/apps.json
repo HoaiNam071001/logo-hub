@@ -3,7 +3,11 @@
     "name": "English App",
     "description": "Ứng dụng học tiếng Anh",
     "repo": "https://github.com/HoaiNam071001/english-app",
-    "logo": "logos/english-app.svg",
-    "logoDark": "logos/english-app-dark.svg"
+    "logos": [
+      { "label": "Logo (light)", "theme": "light", "svg": "logos/english-app-light.svg" },
+      { "label": "Logo (dark)", "theme": "dark", "svg": "logos/english-app-dark.svg" },
+      { "label": "Logo nền trắng", "theme": "any", "svg": "logos/english-app-square.svg" },
+      { "label": "Icon app (nền cam)", "theme": "any", "svg": "logos/english-app-icon.svg" }
+    ]
   }
 ]
