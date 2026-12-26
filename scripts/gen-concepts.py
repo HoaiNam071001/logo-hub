@@ -97,7 +97,7 @@ CORE = {
     'viet-cal': (('#48E596', '#19BE70', '#087A46'), 'white', None),
     'dev-deck': (('#3A3F47', '#1C1E21', '#0B0C0E'), '#30CF43', None),
 }
-MARK_OPACITY = 0.22   # độ mờ của mark chung phía sau
+MARK_OPACITY = 0.30   # độ mờ của mark chung phía sau
 GLYPH_K = 2.8         # cỡ biểu tượng app
 
 
@@ -109,10 +109,9 @@ def grad(gid, stops, a, b):
 
 
 def faded_mark(top, bot):
-    """Mark chung mờ. Chỉ lấy viền ngoài của tia sét (bỏ lỗ tam giác) cho nền phẳng, đỡ rối biểu tượng."""
-    (t, b) = (p.split('Z')[0] + 'Z' for p in (BOLT_TOP, BOLT_BOT))
+    """Mark chung mờ, giữ nguyên dạng đường nét của logo gốc."""
     return (f'<g opacity="{MARK_OPACITY}" transform="translate(2.4 2.4) scale(0.97)">'
-            f'<path d="{t}" fill="{top}"/><path d="{b}" fill="{bot}"/></g>')
+            f'<path d="{BOLT_TOP}" fill="{top}"/><path d="{BOLT_BOT}" fill="{bot}"/></g>')
 
 
 def art(app):
