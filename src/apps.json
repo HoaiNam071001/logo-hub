@@ -15,12 +15,7 @@
         "svg": "logos/english-app/logo-dark.svg"
       },
       {
-        "label": "Logo nền trắng",
-        "theme": "any",
-        "svg": "logos/english-app/square.svg"
-      },
-      {
-        "label": "Icon app (nền màu, maskable)",
+        "label": "Icon điện thoại (phủ kín, máy tự cắt)",
         "theme": "any",
         "svg": "logos/english-app/full.svg"
       }
@@ -42,12 +37,7 @@
         "svg": "logos/wallio/logo-dark.svg"
       },
       {
-        "label": "Logo nền trắng",
-        "theme": "any",
-        "svg": "logos/wallio/square.svg"
-      },
-      {
-        "label": "Icon app (nền màu, maskable)",
+        "label": "Icon điện thoại (phủ kín, máy tự cắt)",
         "theme": "any",
         "svg": "logos/wallio/full.svg"
       }
@@ -69,12 +59,7 @@
         "svg": "logos/travel-planner/logo-dark.svg"
       },
       {
-        "label": "Icon app (bo góc)",
-        "theme": "any",
-        "svg": "logos/travel-planner/rounded.svg"
-      },
-      {
-        "label": "Icon app (nền màu, maskable)",
+        "label": "Icon điện thoại (phủ kín, máy tự cắt)",
         "theme": "any",
         "svg": "logos/travel-planner/full.svg"
       }
@@ -96,12 +81,7 @@
         "svg": "logos/ghosthand/logo-dark.svg"
       },
       {
-        "label": "Logo nền trắng",
-        "theme": "any",
-        "svg": "logos/ghosthand/square.svg"
-      },
-      {
-        "label": "Icon app (macOS / Windows)",
+        "label": "Icon app (macOS)",
         "theme": "any",
         "svg": "logos/ghosthand/macos.svg"
       }
@@ -123,7 +103,7 @@
         "svg": "logos/wisp/logo-dark.svg"
       },
       {
-        "label": "Icon app (macOS / Windows)",
+        "label": "Icon app (macOS)",
         "theme": "any",
         "svg": "logos/wisp/macos.svg"
       }
@@ -145,7 +125,7 @@
         "svg": "logos/viet-cal/logo-dark.svg"
       },
       {
-        "label": "Icon app (nền màu, maskable)",
+        "label": "Icon điện thoại (phủ kín, máy tự cắt)",
         "theme": "any",
         "svg": "logos/viet-cal/full.svg"
       }
@@ -167,7 +147,7 @@
         "svg": "logos/dev-deck/logo-dark.svg"
       },
       {
-        "label": "Icon app (macOS / Windows)",
+        "label": "Icon app (macOS)",
         "theme": "any",
         "svg": "logos/dev-deck/macos.svg"
       }

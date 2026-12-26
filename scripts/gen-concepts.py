@@ -1,7 +1,8 @@
 """Sinh logo đề xuất: giữ nguyên mark gốc (vòng tròn + 2 nửa tia sét), thêm yếu tố phụ theo app.
 A = huy hiệu góc phải dưới (giữ <> ở giữa), B = thay <> ở giữa bằng biểu tượng app,
 CM / CL = kết hợp: biểu tượng ở giữa + huy hiệu to (vừa / lớn), mark thu nhỏ về góc trên trái.
-Chạy: python3 scripts/gen-concepts.py  → public/review/svg/<app>-<A|B|CM|CL>-<light|dark>.svg
+R  = BẢN ĐANG DÙNG: đĩa tròn màu của app, mark chung (tia sét) mờ phía sau, biểu tượng app to nằm trên.
+Chạy: python3 scripts/gen-concepts.py  → public/review/svg/<app>-<A|B|CM|CL|R>-<light|dark>.svg
 """
 import os
 
@@ -25,10 +26,10 @@ THEMES = {
 S = 'stroke-linecap="round" stroke-linejoin="round" fill="none"'
 GLYPHS = {
     # Aa – chữ cái: học ngôn ngữ
-    'english-app': f'<path d="M-12 11 L-5 -10 L2 11" stroke="{{P}}" stroke-width="3.6" {S}/>'
-                   f'<path d="M-9 4 H-1" stroke="{{S}}" stroke-width="3.2" {S}/>'
-                   f'<circle cx="8" cy="6.5" r="4.2" stroke="{{S}}" stroke-width="3.2" fill="none"/>'
-                   f'<path d="M12.2 1.5 V11" stroke="{{S}}" stroke-width="3.2" {S}/>',
+    'english-app': f'<path d="M-13.4 11 L-6.6 -10 L0.2 11" stroke="{{P}}" stroke-width="3.6" {S}/>'
+                   f'<path d="M-10.8 4 H-2.4" stroke="{{S}}" stroke-width="3.2" {S}/>'
+                   f'<circle cx="9" cy="6.5" r="4.2" stroke="{{S}}" stroke-width="3.2" fill="none"/>'
+                   f'<path d="M13.2 1.5 V11" stroke="{{S}}" stroke-width="3.2" {S}/>',
     # Ví + túi đựng thẻ: tài chính cá nhân
     'wallio': f'<rect x="-12" y="-9" width="24" height="19" rx="4.5" stroke="{{P}}" stroke-width="3.2" fill="none"/>'
               f'<path d="M12 -2.5 H5 a3.5 3.5 0 0 0 0 7 H12" stroke="{{S}}" stroke-width="3" {S}/>'
@@ -47,7 +48,7 @@ GLYPHS = {
     # Tờ lịch + trăng khuyết: lịch Dương / Âm
     'viet-cal': f'<rect x="-11.5" y="-8" width="23" height="20" rx="3.5" stroke="{{P}}" stroke-width="3" fill="none"/>'
                 f'<path d="M-5.5 -12 V-5 M5.5 -12 V-5" stroke="{{P}}" stroke-width="3" {S}/>'
-                f'<path d="M2.6 -0.2 A5.4 5.4 0 1 0 6 8.2 A4.2 4.2 0 0 1 2.6 -0.2 Z" fill="{{S}}"/>',
+                f'<path d="M1.5 -2.4 A5.2 5.2 0 1 0 5 4.4 A4.4 4.4 0 0 1 1.5 -2.4 Z" fill="{{S}}"/>',
     # Cột biểu đồ: dashboard số liệu cho dev
     'dev-deck': f'<rect x="-11.5" y="1" width="6" height="11" rx="2" fill="{{P}}"/>'
                 f'<rect x="-3" y="-11" width="6" height="23" rx="2" fill="{{S}}"/>'
@@ -86,7 +87,55 @@ def badge(app, r, c):
             + glyph(app, ink, ink, c, c, 0.95 * r / 23))
 
 
+# Bản R: (3 màu gradient của đĩa, màu biểu tượng, 3 màu biểu tượng khi đảo nền trắng)
+CORE = {
+    'english-app': (('#FBBF24', '#F97316', '#C2410C'), 'white', None),
+    'wallio': (('#FDE047', '#EAB308', '#CA8A04'), '#422006', ('#EAB308', '#CA8A04', '#A16207')),
+    'travel-planner': (('#6366F1', '#8B5CF6', '#D946EF'), 'white', None),
+    'ghosthand': (('#2DD4BF', '#0D9488', '#0F766E'), 'white', None),
+    'wisp': (('#FB7185', '#E11D48', '#BE123C'), 'white', None),
+    'viet-cal': (('#48E596', '#19BE70', '#087A46'), 'white', None),
+    'dev-deck': (('#3A3F47', '#1C1E21', '#0B0C0E'), '#30CF43', None),
+}
+MARK_OPACITY = 0.22   # độ mờ của mark chung phía sau
+GLYPH_K = 2.8         # cỡ biểu tượng app
+
+
+def grad(gid, stops, a, b):
+    """Gradient chéo theo toạ độ thật, để mọi nét của biểu tượng ăn chung một dải màu."""
+    st = ''.join(f'<stop offset="{i / (len(stops) - 1)}" stop-color="{c}"/>' for i, c in enumerate(stops))
+    return (f'<defs><linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="{a}" y1="{a}" x2="{b}" y2="{b}">'
+            f'{st}</linearGradient></defs>')
+
+
+def faded_mark(top, bot):
+    """Mark chung mờ. Chỉ lấy viền ngoài của tia sét (bỏ lỗ tam giác) cho nền phẳng, đỡ rối biểu tượng."""
+    (t, b) = (p.split('Z')[0] + 'Z' for p in (BOLT_TOP, BOLT_BOT))
+    return (f'<g opacity="{MARK_OPACITY}" transform="translate(2.4 2.4) scale(0.97)">'
+            f'<path d="{t}" fill="{top}"/><path d="{b}" fill="{bot}"/></g>')
+
+
+def art(app):
+    """Phần nằm trên nền màu: mark mờ + biểu tượng (dùng cho logo và icon tràn viền)."""
+    ink = CORE[app][1]
+    return faded_mark('white', 'white') + '\n' + glyph(app, ink, ink, 80, 80, GLYPH_K)
+
+
+def round_logo(app, theme):
+    stops, _, inv = CORE[app]
+    if theme == 'light':
+        body = (grad(f'disc-{app}', stops, 15, 145) + f'\n<circle cx="80" cy="80" r="80" fill="url(#disc-{app})"/>\n' + art(app))
+    else:   # đảo màu cho nền tối
+        body = (grad(f'ring-{app}', stops, 15, 145) + grad(f'ink-{app}', inv or stops, -14, 14)
+                + f'\n<circle cx="80" cy="80" r="77.5" fill="white" stroke="url(#ring-{app})" stroke-width="5"/>\n'
+                + faded_mark(INK, SKY) + '\n' + glyph(app, f'url(#ink-{app})', f'url(#ink-{app})', 80, 80, GLYPH_K))
+    return ('<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">\n'
+            + body + '\n</svg>\n')
+
+
 def logo(app, variant, theme):
+    if variant == 'R':
+        return round_logo(app, theme)
     if variant in COMBO:
         k, r, c = COMBO[variant]
         mark = logo(app, 'B', theme).split('\n')[1:-2]   # bỏ thẻ <svg> mở / đóng
@@ -113,7 +162,7 @@ def logo(app, variant, theme):
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for app in GLYPHS:
-        for v in ['A', 'B', 'CM', 'CL']:
+        for v in ['A', 'B', 'CM', 'CL', 'R']:
             for th in THEMES:
                 with open(os.path.join(OUT, f'{app}-{v}-{th}.svg'), 'w') as f:
                     f.write(logo(app, v, th))

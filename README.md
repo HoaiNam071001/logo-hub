@@ -37,7 +37,7 @@ npm run build    # ra thư mục dist/
 - `public/logos/` – file logo
 
 ## Thiết kế & đồng bộ logo vào các app
-- `scripts/gen-concepts.py` – định nghĩa logo: mark gốc + biểu tượng giữa + huy hiệu (màu, biểu tượng từng app).
+- `scripts/gen-concepts.py` – định nghĩa logo: đĩa tròn màu của app + mark chung (tia sét) mờ phía sau + biểu tượng app ở trên (bản `R`; màu ở `CORE`, độ mờ ở `MARK_OPACITY`).
 - `scripts/export-final.py` – xuất bộ cuối vào `public/logos/<app>/`.
   `--apply` ghi đè đúng các file logo / favicon / PWA / .ico / .icns trong repo từng app (thư mục cùng cấp `../`, danh sách ở `TARGETS`). Cần `npm install` (sharp) để xuất PNG.
 - `scripts/gen-review.py` – trang review `public/review/`.
